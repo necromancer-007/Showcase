@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMP Clinic</title>
+    
+    <style>
+        *{
+            background-color: black;
+            text-align: center;
+            margin: 10px;
+            font-size: 1em;
+            color: wheat;
+            font-weight: light 300;
+        }
+        hr{
+            height: 2px;
+            background-color: wheat;
+            margin: 20px;
+            border: none;
+        }
+        header,footer{
+            box-shadow: 0px 0px 50px wheat;
+            background-color: black;
+            text-align: center;
+            border: 5px double wheat;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            p{ background-color: black;}
+            h1{
+                font-size: 50px;
+                color: wheat;
+                background-color: black;
+            }
+            a{
+                margin: 10px;
+                background-color: black;
+                color: wheat;
+                text-decoration: none;
+                transition: 0.2s;
+                overflow: hidden;
+            }
+        }
+        a:hover{
+            font-weight: bolder;
+            font-size: 1.5em;
+            background-size: 300% 100%;
+            transition: 0.2s ease-in-out;
+        }
+        
+        main{
+            color: wheat;
+            padding: 15px;
+            h2{
+                font-size: 2em;
+                padding-bottom: 15px;
+            }
+        }
+        .list{
+            font-weight: 800;
+            font-size: 1.3em;
+            width: max-content;           
+            margin: 0 auto;         
+            padding: 20px;          
+            border: 3px solid grey;
+            box-shadow: 0px 0px 50px wheat;
+            border-radius: 30px;
+        }
+        .input{
+            box-shadow: 0px 0px 20px wheat;
+            border: 2px solid wheat;
+            background-color: black;
+            border-radius: 20px;
+            width: 250px;
+            height: 30px;
+            padding: 2px;
+            color: wheat;
+            cursor: text;
+            transition: 0.4s;
+        }
+        .input:hover{
+            box-shadow: 0px 0px 15px green;
+            border: 2px lightgreen;
+            transition: 0.4s;
+        }
+        .submit{
+            background-color: black;
+            color: grey;
+            height: 30px;
+            width: 200px;
+            margin: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        #s1{
+            box-shadow: 0px 0px 10px wheat;
+            color: wheat;
+            transition: 0.4s;
+        }
+        #s1:hover{
+            box-shadow: 0px 0px 40px green;
+            color: green;
+            border-radius: 7px;
+            
+            transition: 0.4s;
+        }
+        #s2{
+            box-shadow:  0px 0px 20px red;
+            color: wheat;
+            transition: 0.4s;
+        }
+        #s2:hover{
+            box-shadow: 0px 0px 40px red;
+            color: red;
+            border-radius: 7px;
+            transition: 0.4s;
+        }
+        #i1{
+            margin: 10px;
+            border-radius: 25px;
+            animation: anime 5s infinite alternate;
+            transition: 0.2s;
+            position: absolute;
+        }
+        
+    </style>
+
+<body>
+    <header>
+        <h1>General Clinic</h1>
+        <p>Your health is our wealth</p><hr>
+        <a href="">Home</a>
+        <a href="">My Page</a>
+        <a href="">Collections</a>
+        <a href="">Products</a><hr>
+    </header>
+    <main>
+        <h2>Patient Details</h2>
+        <div class="list">
+        <form action="https://www.netmeds.com/?srsltid=AfmBOop30THenKT7YM7jzU-CMT6n8h3OmZIEa79bDdWPx5FljLHtXbcb" method="get">
+            <div class="bg"></div>
+            <label>Surname:</label><br>
+            <input class="input" type="text" required placeholder="Surname"><br><br>
+            <label>Name:</label><br>
+            <input class="input" type="text" required placeholder="Name"><br><br>
+            <label>Age:</label><br>
+            <input class="input" type="number" required placeholder="Age"><br><br>
+            <label>Date of birth:</label><br>
+            <input class="input" placeholder="DOB" type="date"><br><br>
+            <label for="gender">Gender:</label><br>
+                <label for="Male">M</label> <input class="button" type="radio" name="gender" id="Male" value="Male">
+                <label id="Female">F</label> <input class="button" type="radio" name="gender" id="Female" value="Female">
+                <label id="Trans">T</label> <input class="button" type="radio" name="gender" id="Trans" value="Trans"><br><br>
+            <label>Email:</label><br>
+            <input class="input" type="email" required placeholder="@gmail.com"><br><br>
+            <label>Phone Number:</label><br>
+            <input class="input" required placeholder="Number" type="tel"><br><br>
+            <label>Address:</label><br>
+            <textarea class="input" id="Address" rows="4"  cols="40" required placeholder="Address"></textarea><br><br>
+            <input class="submit" id="s1" type="submit" value="submit">
+            <input class="submit" id="s2" type="reset" value="reset">
+        </form>
+        </div>
+    </main>
+    <footer>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptate nobis corrupti aut similique voluptates, quam doloremque alias consectetur dolor ab earum, aliquid excepturi natus esse placeat qui, minima porro dolorum.</p>
+        <hr>
+        <a href="">Contact us</a>
+        <a href="">Email us</a>
+        <a href="">Chat with us</a><hr>
+    </footer>
+
+</body>
+</html>

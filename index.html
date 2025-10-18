@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase Projects</title>
+    <style>
+        body{
+            background-color: black;
+            color: wheat;
+        }
+        header{
+            background-color: transparent;
+            text-align: center;
+            display: block;
+            width: 95%;
+            top: 0; left: 0;
+            border-radius: 30px;
+            border: 1px solid wheat;
+            position: fixed;
+            margin: 15px;
+            padding: 20px;
+            font-size: 1.3em;
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+        }
+        main{
+            padding-top: 250px;
+        }
+        div {
+            display: inline-flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px;
+            margin-bottom: 15px;
+        }
+        iframe {
+            display: inline;
+            width: 500px;
+            height: 600px;
+            border-radius: 30px;
+            border: 2px solid wheat;
+            overflow: hidden;
+        }
+        #p5 {
+            width: 1050px;
+        }
+        #d5 {
+            overflow: hidden;
+        }
+        footer {
+            background-color: wheat;
+            color: black;
+            border: 1px solid wheat;
+            border-radius: 30px;
+            text-align: center;
+            height: 100px;
+            margin: 15px;
+            padding: 15px;
+            a {
+                text-decoration: none;
+                color: black;
+                font-size: 20px;
+                margin: 10px;
+                padding: 10px;
+                transition: 0.3s;
+            }
+        }
+        a:hover {
+            transition: 0.3s;
+            font-size: 1.8em;
+            text-shadow: 0px 0px 30px black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>My Projects</h1>
+        <p>Adding everything that i have created</p>
+
+    </header>
+    <main>
+        <div id="d1">
+            <iframe id="p1" class="no-scroll" src="NumberGuessingGame.html" loading="lazy" title="Patient form to enter a clinic"></iframe>
+        </div>
+        <div id="d2">
+            <iframe id="p2" class="no-scroll" src="Login_form.html" height="50%" loading="lazy" title="Login form with some visuals"></iframe>
+        </div>
+        <div id="d3">
+            <iframe id="p3" class="no-scroll" src="counter.html" height="50%" loading="lazy" title="Login form with some visuals"></iframe>
+        </div>
+        <div id="d4">
+            <iframe id="p4" class="no-scroll" src="RandomNumGen.html" height="50%" loading="lazy" title="Login form with some visuals"></iframe>
+        </div>
+        <div id="d5">
+            <iframe id="p5" class="no-scroll" src="clinic.html" height="50%" loading="lazy" title="Login form with some visuals"></iframe>
+        </div>
+        <div id="d6">
+            <iframe id="p6" class="no-scroll" src="Att.html" height="50%" loading="lazy" title="Attendance Calculator"></iframe>
+        </div>
+    </main>
+    <footer>
+        <p>Adding more, If i made!?, Providing individual links for these!</p>
+        <a href="NumberGuessingGame.html">Number Guessing Game</a>
+        <a href="Login_form.html">Simple Login Form</a>
+        <a href="counter.html">Tally counter</a>
+        <a href="RandomNumGen.html">Random Number</a>
+        <a href="clinic.html">Patient Details form</a>
+        <a href="Att.html">Attendance Calculator</a>
+    </footer>
+</body>
+</html>

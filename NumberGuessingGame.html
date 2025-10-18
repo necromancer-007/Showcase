@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        *{
+            color: wheat;
+            background-color: black;
+        }
+        #box{
+            display: block;
+            box-shadow: 0px 0px 100px wheat;
+            border-radius: 20px;
+            margin: auto;
+            margin-top: 100px;
+            padding: 40px;
+            width: fit-content;
+            text-align: center;
+        }
+        #min, #max {
+            border: 1px solid wheat;
+            border-radius: 20px;
+            width: 100px;
+            height: 25px;
+            margin: 10px;
+            box-shadow: 0px 0px 10px wheat;
+            text-align: center;
+        }
+        #start {
+            border: 1px solid wheat;
+            border-radius: 20px;
+            width: 100px;
+            height: 25px;
+            margin: 20px;
+            box-shadow: 0px 0px 20px wheat;
+        }
+        input::placeholder {
+            color: wheat;
+            opacity: 0.4;
+        }
+        #answer {
+            width: 100px;
+            height: 20px;
+            text-align: center;
+            border: 1px solid wheat;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px wheat;
+            color: wheat;
+            margin: 10px;
+        }
+        #check {
+            width: 100px;
+            height: 20px;
+            border: 1px solid wheat;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0px 0px 10px wheat;
+        }
+    </style>
+</head>
+<body>
+    <div id="image"></div>
+    <div id="box">
+        <h1>Number Guessing Game</h1>
+        <input id="min" type="number" placeholder="Maximum"> <input id="max" type="number" placeholder="Minimum"><br>
+        <button id="start">Start Game</button>
+        <div id="hide">
+            <p id="text">Good Luck</p>
+            <p id="range">Enter the min and max</p>
+            <input id="answer" type="number" placeholder="Your Guess"> <br>
+            <button id="check" type="submit">submit</button>
+        </div>
+    </div>
+    <script>
+        let start = document.getElementById("start");
+        start.onclick = function() {
+            let minimum = document.getElementById("min");
+            let maximum = document.getElementById("max");
+            let min = parseInt(minimum.value);
+            let max = parseInt(maximum.value);
+            let oans = Math.floor(Math.random()* (max -min + 1)) + min;
+            let uans = document.getElementById("answer");
+            let check = document.getElementById("check");
+            let playing = true;
+            let tries = 0;
+            document.getElementById('range').textContent = `Guess the number between ${min} and ${max}`;
+            check.onclick = function() {
+                if (playing == false)
+                    return
+                uguess = parseInt(uans.value);  
+                tries++;
+                if (uguess < oans) {
+                    document.getElementById("text").textContent =  `Your number is Lower, Try again`;
+                }
+                else if (uguess > oans) {
+                    document.getElementById("text").textContent = `Your number is Higher, Try again`;
+                }
+                else {
+                    document.getElementById("text").textContent = `You guess is correct and it took you ${tries} attempts to guess`;
+                    playing = false;
+                }
+                uans.value = "";
+            }
+        }
+    </script>
+</body>
+</html>

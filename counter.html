@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Program</title>
+    <style>
+        #box{
+            background-color: black;
+            color: wheat;
+            text-align: center;
+            padding: 20px;
+            margin: 20px;
+            box-shadow: 0px 0px 40px wheat;
+            border: 1px double wheat;
+            border-radius: 30px;
+        }
+        #text {
+            color: wheat;
+            font-size: 3em;
+            text-align: center;
+        }
+        #display{
+            font-size: 5em;
+        }
+        .buttons{
+            margin: 10px;
+            width: 150px;
+            height: 30px;
+            border-radius: 20px;
+            border: 2px solid wheat;
+            background-color: black;
+            color: wheat;
+            transition: 0.5s;
+        }
+        .buttons:hover{
+            background-color: wheat;
+            color: black;
+            transform: translateY(-8px);
+            transition: 0.5s;
+            box-shadow: 0px 0px 10px wheat;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <h1 id="text">Tally Counter</h1>
+        <h1 id="display">0</h1>
+        <div>
+            <button class="buttons" id="less">Decrease</button>
+            <button class="buttons" id="reset">Reset</button>
+            <button class="buttons" id="more">Increase</button>
+        </div>
+    </div>
+    <script>
+        const display = document.getElementById("display");
+        const less = document.getElementById("less");
+        const reset = document.getElementById("reset");
+        const more = document.getElementById("more");
+        let count = 0
+        less.onclick = function() {
+            count--;
+            display.textContent = count;
+        }
+        more.onclick = function() {
+            count++;
+            display.textContent = count;
+        }
+        reset.onclick = async function() {
+            if (count<0) {
+                while (count<0){
+                    count++;
+                    display.textContent = count;
+                    await sleep(500);
+                }
+            }
+            else {
+                while (count>0) {
+                    count--;
+                    display.textContent = count;
+                    await sleep(500);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

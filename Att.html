@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <style>
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        body {
+            background-color: black;
+            color: wheat;
+            text-align: center;
+            font-size: 1.1em;
+        }
+        #box {
+            border: 1px solid wheat;
+            border-radius: 30px;
+            box-shadow: 0px 0px 200px  wheat;
+            width: max-content;
+            margin: auto;
+            margin-top: 100px;
+            padding: 20px;
+        }
+        .input {
+            text-align: center;
+            background-color: black;
+            color: wheat;
+            border: 1px solid wheat;
+            border-radius: 20px;
+            margin: 10px;
+            width: 150px;
+            height: 30px;
+            transition: 0.5s;
+        }
+        .input:hover {
+            box-shadow: 0px 0px 20px wheat;
+            border-radius: 5px;
+            transform: scale(1.1);
+            transition: 0.5s;
+        }
+        #submit {
+            background-color: black;
+            color: wheat;
+            border: 1px solid black;
+            box-shadow: 0px 0px 30px wheat;
+            border-radius: 10px;
+            width: 100px;
+            height: 30px;
+            transition: 0.4s ease-in-out;
+        }
+        #submit:hover {
+            transition: 0.4s ease-in-out;
+            color: green;
+            border: 1px solid green;
+            box-shadow: 0px 0px 50px green;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+
+    </header>
+    <main>
+        <div id="box">
+            <h1>Check your Attendance</h1>
+            <input class="input" id="num" placeholder="Numerator" type="number" min="0">
+            <input class="input" id="den" type="number" placeholder="Denominator" min="0">
+            <p>Your attendance is</p>
+            <p id="att">0%</p>
+            <p id="atttext">Enter the numerator and denominator</p>
+            <button id="submit" type="submit">Check</button>
+        </div>
+    </main>
+    <footer>
+
+    </footer>
+    <script>
+        const num = document.getElementById("num");
+        const den = document.getElementById("den");
+        const submit = document.getElementById("submit");
+        submit.onclick = function() {
+            let att = Number(num.value)/Number(den.value);
+            document.getElementById("att").textContent = (att*100).toFixed(2) + "%";
+            let n = Number(num.value),d = Number(den.value),count = 0;
+            if (att*100 > 75) {
+                while ((n/d)*100>=75) {
+                    d++;
+                    count++;
+                }
+                document.getElementById("atttext").textContent = `You can skip ${count} hours/${Math.floor(count/7)} days`;
+            } else {
+                while (att*100 < 75) {
+                    n++;d++;
+                    count++;
+                }
+                document.getElementById("atttext").textContent = `You need to attend ${count} hours/${Math.floor(count/7)} days`;
+            }
+        }
+    </script>
+</body>
+</html>
